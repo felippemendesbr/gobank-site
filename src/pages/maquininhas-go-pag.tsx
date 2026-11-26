@@ -5,33 +5,11 @@ import Image from 'next/image';
 import buttonBlackArrow from '../../public/svgs/button-black-arrow.svg';
 import greenSelectArrow from '../../public/svgs/green-select-arrow.svg';
 
-import maquininhasGoPayUm from '../../public/images/maquininhas-go-pay/maquininhas-go-pay-um.webp';
-import maquininhasGoPayDois from '../../public/images/maquininhas-go-pay/maquininhas-go-pay-dois.webp';
-import maquininhasGoPayTres from '../../public/images/maquininhas-go-pay/maquininhas-go-pay-tres.webp';
-import maquininhasGoPayQuatro from '../../public/images/maquininhas-go-pay/maquininhas-go-pay-quatro.webp';
-
-import image from '../../public/images/image-maquininhas-gopay.webp';
-
-import blackArrowDropdownMenu from '../../public/svgs/black-arrow-dropdown-menu.svg';
-import whiteArrowDropdownMenu from '../../public/svgs/white-arrow-dropdown-menu.svg';
-
 import maquininhaUm from '../../public/svgs/maquininha-um.svg';
 import maquininhaDois from '../../public/svgs/maquininha-dois.svg';
 import maquininhaTres from '../../public/svgs/maquininha-tres.svg';
 import maquininhaQuatro from '../../public/svgs/maquininha-quatro.svg';
 import maquininhaCinco from '../../public/svgs/maquininha-cinco.svg';
-
-import { useKeenSlider, KeenSliderPlugin } from 'keen-slider/react';
-import 'keen-slider/keen-slider.min.css';
-
-const AdaptiveHeight: KeenSliderPlugin = (slider) => {
-  function updateHeight() {
-    slider.container.style.height = slider.slides[slider.track.details.rel].offsetHeight + 'px';
-  }
-
-  slider.on('created', updateHeight);
-  slider.on('slideChanged', updateHeight);
-};
 
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -86,59 +64,6 @@ export default function MaquininhasGoPay() {
     setRecaptchaValue(value);
     setIsRecaptchaValid(!!value);
   };
-
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [loaded, setLoaded] = useState(false);
-  const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>(
-    {
-      loop: true,
-      vertical: true,
-      drag: false,
-      slides: {
-        perView: 1,
-      },
-      slideChanged(slider) {
-        setCurrentSlide(slider.track.details.rel);
-      },
-      created() {
-        setLoaded(true);
-      },
-    },
-    [
-      AdaptiveHeight,
-      (slider) => {
-        let timeout: ReturnType<typeof setTimeout>;
-        let mouseOver = false;
-
-        function clearNextTimeout() {
-          clearTimeout(timeout);
-        }
-
-        function nextTimeout() {
-          clearTimeout(timeout);
-          if (mouseOver) return;
-          timeout = setTimeout(() => {
-            slider.next();
-          }, 2000);
-        }
-
-        slider.on('created', () => {
-          slider.container.addEventListener('mouseover', () => {
-            mouseOver = true;
-            clearNextTimeout();
-          });
-          slider.container.addEventListener('mouseout', () => {
-            mouseOver = false;
-            nextTimeout();
-          });
-          nextTimeout();
-        });
-        slider.on('dragStarted', clearNextTimeout);
-        slider.on('animationEnded', nextTimeout);
-        slider.on('updated', nextTimeout);
-      },
-    ]
-  );
 
   const [scrollPercentage, setScrollPercentage] = useState(0);
 
@@ -312,8 +237,6 @@ export default function MaquininhasGoPay() {
                 </h1>
                 <p className='w-full text-2xl font-light text-white lg:max-w-[660px]'>Turbine seu negócio e suas vendas no débito e crédito com as melhores taxas do mercado. Aceitamos as principais bandeiras.</p>
               </div>
-
-              <Image className='hidden w-1/2 rounded-bl-15 rounded-br-30 rounded-tl-30 rounded-tr-30 lg:flex' src={image} alt='Image' />
             </div>
             <div id='form' />
 
@@ -481,45 +404,12 @@ export default function MaquininhasGoPay() {
         </section>
 
         <section className='flex items-center justify-center bg-white'>
-          <div className='flex w-full max-w-[1185px] flex-col items-center gap-5 px-5 py-5 lg:flex-col-reverse lg:py-20 xl:flex-row'>
-            {loaded && instanceRef.current && (
-              <div className='flex -rotate-90 flex-col gap-5 xl:rotate-0'>
-                <div className='group flex h-[43px] w-[43px] items-center justify-center rounded-bl-5 rounded-br-10 rounded-tl-10 rounded-tr-10 bg-white transition-all hover:bg-green-go-bank' onClick={(e: any) => e.stopPropagation() || instanceRef.current?.prev()}>
-                  <Image className='flex group-hover:hidden' src={blackArrowDropdownMenu} alt='' />
-                  <Image className='hidden rotate-180 group-hover:flex' src={whiteArrowDropdownMenu} alt='' />
-                </div>
-
-                <div className='group flex h-[43px] w-[43px] items-center justify-center rounded-bl-5 rounded-br-10 rounded-tl-10 rounded-tr-10 bg-white transition-all hover:bg-green-go-bank' onClick={(e: any) => e.stopPropagation() || instanceRef.current?.next()}>
-                  <Image className='flex rotate-180 group-hover:hidden' src={blackArrowDropdownMenu} alt='' />
-                  <Image className='hidden group-hover:flex' src={whiteArrowDropdownMenu} alt='' />
-                </div>
-              </div>
-            )}
-
-            <div className='flex flex-col items-center justify-center gap-14 xl:flex-row '>
-              <div className='flex w-full max-w-[500px] justify-center'>
-                <div ref={sliderRef} className='keen-slider h-[300px] w-full max-w-[300px] lg:h-[500px] lg:max-w-full'>
-                  <div className='keen-slider__slide flex h-full w-full items-center justify-center'>
-                    <Image className='h-full w-full rounded-40 object-cover' src={maquininhasGoPayUm} alt='' />
-                  </div>
-                  <div className='keen-slider__slide flex h-full w-full items-center justify-center'>
-                    <Image className='h-full w-full rounded-40 object-cover' src={maquininhasGoPayDois} alt='' />
-                  </div>
-                  <div className='keen-slider__slide flex h-full w-full items-center justify-center'>
-                    <Image className='h-full w-full rounded-40 object-cover' src={maquininhasGoPayTres} alt='' />
-                  </div>
-                  <div className='keen-slider__slide flex h-full w-full items-center justify-center'>
-                    <Image className='h-full w-full rounded-40 object-cover' src={maquininhasGoPayQuatro} alt='' />
-                  </div>
-                </div>
-              </div>
-
-              <div className='w-full'>
-                <p className='mb-8 max-w-[532px] text-lg text-black-go-bank'>As maquininhas de cartão Go.Pag são ideais para empresas de pequeno e médio porte que precisam oferecer mais formas de pagamento, mas não querem ficar no prejuízo.</p>
-                <p className='text-4xl'>
-                  Sabemos o quanto as taxas de juros abusivas podem atrapalhar o faturamento do seu negócio, mas adiantamos que <strong className='font-normal text-green-go-bank'>esse problema termina aqui!</strong>
-                </p>
-              </div>
+          <div className='flex w-full max-w-[1185px] flex-col items-center gap-5 px-5 py-5 lg:py-20'>
+            <div className='w-full'>
+              <p className='mb-8 max-w-[532px] text-lg text-black-go-bank'>As maquininhas de cartão Go.Pag são ideais para empresas de pequeno e médio porte que precisam oferecer mais formas de pagamento, mas não querem ficar no prejuízo.</p>
+              <p className='text-4xl'>
+                Sabemos o quanto as taxas de juros abusivas podem atrapalhar o faturamento do seu negócio, mas adiantamos que <strong className='font-normal text-green-go-bank'>esse problema termina aqui!</strong>
+              </p>
             </div>
           </div>
         </section>

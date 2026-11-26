@@ -30,11 +30,8 @@ import sidlar from '../../public/images/clientes/sidlar.webp';
 import imageMobile from '../../public/images/image-mobile.webp';
 import imageMobileMobile from '../../public/images/image-mobile-mobile.webp';
 
-import imagemHomeSlideUm from '../../public/images/home/imagem-home-slide-um.webp';
 import imagemHomeSlideDois from '../../public/images/home/imagem-home-slide-dois.webp';
-import imagemHomeSlideTres from '../../public/images/home/imagem-home-slide-tres.webp';
 import imagemHomeSlideQuatro from '../../public/images/home/imagem-home-slide-quatro.webp';
-import imagemHomeSlideCinco from '../../public/images/home/imagem-home-slide-cinco.webp';
 import imagemHomeSlideSeis from '../../public/images/home/imagem-home-slide-seis.webp';
 
 import photosOfTheSectionThatHasABoyComingOutOfTheSmartphone from '../../public/images/photos-of-the-section-that-has-a-boy-coming-out-of-the-smartphone.webp';
@@ -417,7 +414,6 @@ export default function Home({ posts }: IBlog) {
 
                 {/*Crédito Descomplicado*/}
                 <div className='keen-slider__slide rolagem_produtos_credito flex h-[800px] flex-col items-center gap-5 lg:h-auto xl:flex-row'>
-                  <Image className='flex' src={imagemHomeSlideCinco} alt='' />
                   <div className='flex h-full flex-col justify-between'>
                     <div>
                       <p className='mb-5 text-2xl text-white lg:mb-7'>
@@ -465,7 +461,6 @@ export default function Home({ posts }: IBlog) {
 
                 {/*Maquininha Go.Pag*/}
                 <div className='keen-slider__slide rolagem_produtos_maquininha flex h-[800px] flex-col items-center gap-5 lg:h-auto xl:flex-row'>
-                  <Image className='flex' src={imagemHomeSlideUm} alt='' />
                   <div className='flex h-full flex-col justify-between'>
                     <div>
                       <p className='mb-5 text-2xl text-white lg:mb-7'>
@@ -487,7 +482,6 @@ export default function Home({ posts }: IBlog) {
 
                 {/*Baixe o APP*/}
                 <div className='keen-slider__slide rolagem_produtos_baixe_app flex h-[800px] flex-col items-center gap-5 lg:h-auto xl:flex-row'>
-                  <Image className='flex' src={imagemHomeSlideTres} alt='' />
                   <div className='flex h-full flex-col justify-between'>
                     <div>
                       <p className='mb-5 text-2xl text-white lg:mb-7'>

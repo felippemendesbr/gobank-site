@@ -23,8 +23,6 @@ import contaEscrowCinco from '../../public/svgs/conta-escrow-cinco.svg';
 import contaEscrowSeis from '../../public/svgs/conta-escrow-seis.svg';
 import contaEscrowSete from '../../public/svgs/conta-escrow-sete.svg';
 
-import image from '../../public/images/image-abra-sua-conta.webp';
-
 import dowloadOnTheAppStore from '../../public/images/dowload-on-the-app-store.webp';
 import getItOnGooglePlay from '../../public/images/get-it-on-google-play.webp';
 import greenSelectArrow from '../../public/svgs/green-select-arrow.svg';
@@ -271,7 +269,6 @@ export default function AbraSuaConta() {
 								<p className='w-full max-w-[660px] text-2xl font-light text-white'>Abra a sua conta na instituição financeira digital ideal para micros, pequenas e médias empresas. </p>
 								<p className='w-full max-w-[660px] text-2xl font-light text-white'>Faça transações bancárias à distância com segurança, benefícios e funcionalidades que trazem mais praticidade no seu controle financeiro.</p>
 							</div>
-							<Image className='hidden w-1/2 rounded-bl-15 rounded-br-30 rounded-tl-30 rounded-tr-30 lg:flex' src={image} alt='Image' />
 						</div>
 
 						<div className='flex w-full max-w-[1185px] flex-col gap-16 px-5'>
