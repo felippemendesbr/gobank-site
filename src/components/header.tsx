@@ -310,7 +310,7 @@ export default function Header() {
           </Link>
           {searchState !== 'searchOpen' && (
             <div className='flex flex-col items-end gap-2 lg:h-[63px] lg:w-[400px] lg:flex-row lg:gap-6'>
-              <a href='https://gocash.gocapital.com.br/login' target='_blank' className='topo_acesse_gopay flex w-full items-center justify-center rounded-bl-30 rounded-br-30 rounded-tl-30 rounded-tr-15 border-1 border-turquoise-go-bank bg-turquoise-go-bank p-1 text-lg font-light text-white transition-colors hover:border-turquoise-go-bank hover:bg-turquoise-go-bank hover:text-white lg:h-[63px] lg:w-[179px] lg:border-green-go-bank lg:bg-transparent lg:p-0 lg:font-medium lg:text-green-go-bank'>
+              <a href='https://web-gocapital.pagme.app' target='_blank' className='topo_acesse_gopay flex w-full items-center justify-center rounded-bl-30 rounded-br-30 rounded-tl-30 rounded-tr-15 border-1 border-turquoise-go-bank bg-turquoise-go-bank p-1 text-lg font-light text-white transition-colors hover:border-turquoise-go-bank hover:bg-turquoise-go-bank hover:text-white lg:h-[63px] lg:w-[179px] lg:border-green-go-bank lg:bg-transparent lg:p-0 lg:font-medium lg:text-green-go-bank'>
                 <span className='hidden lg:flex topo_acesse_gopay text-base'>Acesse Go.Pag</span>
                 <span className='flex lg:hidden topo_acesse_gopay text-base'>Go.Pag</span>
               </a>
